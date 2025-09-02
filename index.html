@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Love 💖</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#8a2be2" />
+</head>
+<body>
+  <canvas id="hearts"></canvas>
+
+  <div class="app">
+    <header>
+      <div class="title">
+        <h1>Hi Amrutha 💕</h1>
+        <p class="subtitle">Your colorful, cozy reminder space</p>
+      </div>
+      <div class="actions">
+        <button id="installBtn" class="btn ghost">Install App</button>
+        <button id="notifyBtn" class="btn">Enable Notifications</button>
+      </div>
+    </header>
+
+    <section class="tips">
+      <p>⏰ Reminders show as in-app popups. Push-style alerts require the app open (PWAs can't run true alarms offline). You can toggle, edit times per day, and add your own.</p>
+    </section>
+
+    <section class="cards" id="cards"></section>
+
+    <section class="add-area">
+      <h2>Add Your Own Reminder</h2>
+      <div class="add-form">
+        <input id="newTitle" type="text" placeholder="Reminder title (e.g., Call mom)" />
+        <select id="newKind">
+          <option value="time">Single time ⏰</option>
+          <option value="range">Time range 💤</option>
+        </select>
+        <div class="time-row" id="newTimeRow">
+          <input id="newTime" type="time" />
+        </div>
+        <div class="range-row" id="newRangeRow" style="display:none">
+          <label>From <input id="newFrom" type="time" /></label>
+          <label>To <input id="newTo" type="time" /></label>
+        </div>
+        <button id="addBtn" class="btn big">➕ Add</button>
+      </div>
+    </section>
+
+    <footer>
+      <button id="surpriseBtn" class="btn wide">💌 Surprise Me</button>
+      <p id="surpriseText" class="surprise"></p>
+      <p class="tiny">Made with 💖 for you.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="emoji"></span>
+          <h3 class="title"></h3>
+        </div>
+        <label class="switch">
+          <input class="toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="card-body">
+        <div class="mode-row">
+          <span class="badge mode-badge"></span>
+        </div>
+
+        <div class="time-editor time-mode">
+          <div class="per-day">
+            <div class="day" data-day="0"><span>Sun</span> <input type="time" /></div>
+            <div class="day" data-day="1"><span>Mon</span> <input type="time" /></div>
+            <div class="day" data-day="2"><span>Tue</span> <input type="time" /></div>
+            <div class="day" data-day="3"><span>Wed</span> <input type="time" /></div>
+            <div class="day" data-day="4"><span>Thu</span> <input type="time" /></div>
+            <div class="day" data-day="5"><span>Fri</span> <input type="time" /></div>
+            <div class="day" data-day="6"><span>Sat</span> <input type="time" /></div>
+          </div>
+        </div>
+
+        <div class="range-editor range-mode">
+          <div class="row">
+            <label>From <input class="from" type="time" /></label>
+            <label>To <input class="to" type="time" /></label>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn ghost test">Test</button>
+          <button class="btn ghost remove">Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
